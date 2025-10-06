@@ -1,0 +1,245 @@
+
+:root {
+  --bg:antiquewhite;         
+  --text: #2f2f2f;       
+  --muted: #555555;      
+  --accent: #7b9e89;    
+  --accent-light: #9fb7a5;
+  --border: #e8e3dc;   
+  --radius: 10px;
+  --container: 1100px;
+  --transition: 0.3s ease;
+  font-family: "Inter", "Helvetica Neue", 'Times New Roman', Times, serif, sans-serif;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, 
+
+body {
+  height: 100%;
+  background-color:antiquewhite;
+  color: var(--accent-light);
+  line-height: 1.6;
+}
+
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.site-header {
+  background: rgb(226, 220, 212);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ .logo {
+  height: 400px;        
+  width: auto;         
+  object-fit:cover;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+
+
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #e8e3dc;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 0;
+  flex-wrap: wrap;
+}
+
+.hero-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 24px;
+  max-width: 500px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Producto ---------- */
+.product-figure {
+  width: 320px;
+  height: 320px;
+  border-radius: 16px;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.product-figure.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-figure:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Descripción y beneficios ---------- */
+.info-section {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 40px;
+  align-items: start;
+  padding: 40px 0;
+}
+
+.desc h2, .benefits h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.benefits ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+.benefits li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+/* ---------- Testimonio ---------- */
+.testimonial {
+  background: #e8e3dc;
+  border-left: 4px solid var(--accent);
+  padding: 24px;
+  border-radius: var(--radius);
+  margin: 40px 0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.testimonial blockquote {
+  font-style: italic;
+  color: var(--text);
+}
+
+.testimonial footer {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #fff;
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  margin-top: 40px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.attribution {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .info-section {
+    grid-template-columns: 1fr;
+  }
+  .product-figure {
+    width: 260px;
+    height: 260px;
+  }
+}

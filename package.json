@@ -1,0 +1,14 @@
+{
+  "name": "mochila-ecologica",
+  "version": "1.0.0",
+  "description": "Página minimalista para una mochila reciclada - parcial TDM",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Juan Diego Bello Naranjo",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
